@@ -468,6 +468,26 @@
       vertical-align: middle;
     }
 
+    /* Featured media */
+    .media-copy {
+      max-width: 74ch;
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .media-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .media-links .btn {
+      padding: 8px 15px;
+      font-size: 13px;
+    }
+
     /* Publication authors */
     .pub-authors {
       font-size: 13px;
@@ -650,6 +670,7 @@
       <div class="brand">Chao (Frank) Xie</div>
       <nav class="nav">
         <a href="#news" data-i18n="nav-news">News</a>
+        <a href="#media" data-i18n="nav-media">Media</a>
         <a href="#about" data-i18n="nav-about">About</a>
         <a href="#experience" data-i18n="nav-experience">Experience</a>
         <a href="#education" data-i18n="nav-education">Education</a>
@@ -717,6 +738,10 @@
         <h2 class="section-title" data-i18n="label-news">News</h2>
         <ul class="timeline">
           <li>
+            <h3 class="item-title" data-i18n="news-date-0">Aug 2026</h3>
+            <p class="meta" data-i18n="news-0"><span class="news-tag">TV Interview</span> Featured by <strong>News4JAX</strong> in a report on UF researchers using robots to build homes faster and potentially lower costs. <a href="https://www.news4jax.com/news/local/2026/08/27/uf-researchers-test-robots-to-build-homes-faster-potentially-lower-costs/" target="_blank" rel="noopener noreferrer">Read the story →</a> <a href="#media">Watch the interview →</a></p>
+          </li>
+          <li>
             <h3 class="item-title" data-i18n="news-date-1">Feb 2026</h3>
             <p class="meta" data-i18n="news-1"><span class="news-tag">Published</span> <em>Advancing Robotic Automation in Wood-Framed Construction Using Vision-Driven Adaptive Control</em> published in <strong>Automation in Construction</strong>. <a href="https://doi.org/10.1016/j.autcon.2026.106858" target="_blank" rel="noopener noreferrer">DOI →</a> <a href="https://github.com/yigediao/wfcdataset" target="_blank" rel="noopener noreferrer">Dataset →</a></p>
           </li>
@@ -725,6 +750,26 @@
             <p class="meta" data-i18n="news-2"><span class="news-tag">Dataset Released</span> Released <strong>WFC-Pose</strong>, a high-precision 6-DoF pose-estimation dataset for full-scale wood studs. <a href="https://github.com/yigediao/wfcdataset" target="_blank" rel="noopener noreferrer">GitHub →</a></p>
           </li>
         </ul>
+      </section>
+
+      <section id="media" class="panel reveal d2">
+        <span class="kicker" data-i18n="media-kicker">Featured Media</span>
+        <h2 class="section-title" data-i18n="media-title">Construction robotics featured on News4JAX</h2>
+        <p class="media-copy" data-i18n="media-copy">News4JAX visited the University of Florida to report on our work using robots to accelerate home construction and help address housing costs.</p>
+        <div class="media-links">
+          <a class="btn" href="https://www.news4jax.com/news/local/2026/08/27/uf-researchers-test-robots-to-build-homes-faster-potentially-lower-costs/" target="_blank" rel="noopener noreferrer" data-i18n="media-article-link">Read the News4JAX story →</a>
+          <a class="btn alt" href="https://www.youtube.com/watch?v=_dXRWX5aUg4" target="_blank" rel="noopener noreferrer" data-i18n="media-youtube-link">Open on YouTube →</a>
+        </div>
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/_dXRWX5aUg4"
+            title="News4JAX report on University of Florida construction robotics research"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
       </section>
 
       <section id="about" class="panel reveal d1">
@@ -962,6 +1007,7 @@
     const translations = {
       en: {
         'nav-news': 'News',
+        'nav-media': 'Media',
         'nav-about': 'About',
         'nav-experience': 'Experience',
         'nav-education': 'Education',
@@ -990,10 +1036,17 @@
         'label-publications': 'Selected Publications',
         'label-teaching': 'Teaching',
         'label-contact': 'Contact',
+        'news-date-0': 'Aug 2026',
         'news-date-1': 'Feb 2026',
         'news-date-2': 'Feb 2026',
+        'news-0': '<span class="news-tag">TV Interview</span> Featured by <strong>News4JAX</strong> in a report on UF researchers using robots to build homes faster and potentially lower costs. <a href="https://www.news4jax.com/news/local/2026/08/27/uf-researchers-test-robots-to-build-homes-faster-potentially-lower-costs/" target="_blank" rel="noopener noreferrer">Read the story →</a> <a href="#media">Watch the interview →</a>',
         'news-1': '<span class="news-tag">Published</span> <em>Advancing Robotic Automation in Wood-Framed Construction Using Vision-Driven Adaptive Control</em> published in <strong>Automation in Construction</strong>. <a href="https://doi.org/10.1016/j.autcon.2026.106858" target="_blank" rel="noopener noreferrer">DOI →</a> <a href="https://github.com/yigediao/wfcdataset" target="_blank" rel="noopener noreferrer">Dataset →</a>',
         'news-2': '<span class="news-tag">Dataset Released</span> Released <strong>WFC-Pose</strong>, a high-precision 6-DoF pose-estimation dataset for full-scale wood studs. <a href="https://github.com/yigediao/wfcdataset" target="_blank" rel="noopener noreferrer">GitHub →</a>',
+        'media-kicker': 'Featured Media',
+        'media-title': 'Construction robotics featured on News4JAX',
+        'media-copy': 'News4JAX visited the University of Florida to report on our work using robots to accelerate home construction and help address housing costs.',
+        'media-article-link': 'Read the News4JAX story →',
+        'media-youtube-link': 'Open on YouTube →',
         'about-text': 'Eight years managing large-scale construction projects convinced me that the industry\'s labor shortages and stagnant productivity share a common cause: physical production still depends on manual experience, even as digital design and planning have advanced far ahead of physical execution. My research closes this last-mile gap by advancing embodied intelligence for construction production — enabling robots to perceive physical conditions, understand design intent, and autonomously execute assembly amid variation, uncertainty, and accumulated error.<br><br>Using industrialized wood-frame construction as a testbed, I have built an end-to-end robotics stack spanning ABB/ROS control, robotic vision, motion planning, Isaac Sim/Isaac Lab, and sim-to-real deployment. My work progresses from CAD-free component perception and precision visual servoing to long-horizon assembly planning and the safe deployment of learned robot policies.',
         'exp-1-title': 'Research Assistant · Smart Industrialized Design &amp; Construction Lab <span class="item-year">Aug 2022–Present</span>',
         'exp-1-meta': 'University of Florida · Built an end-to-end robotics stack supporting four research projects and two sponsored programs, from ABB/ROS control and robotic vision to motion planning, digital twins, and sim-to-real deployment.',
@@ -1049,6 +1102,7 @@
       },
       zh: {
         'nav-news': '动态',
+        'nav-media': '媒体',
         'nav-about': '关于',
         'nav-experience': '经历',
         'nav-education': '教育',
@@ -1077,10 +1131,17 @@
         'label-publications': '论文发表',
         'label-teaching': '教学经历',
         'label-contact': '联系方式',
+        'news-date-0': '2026 年 8 月',
         'news-date-1': '2026 年 2 月',
         'news-date-2': '2026 年 2 月',
+        'news-0': '<span class="news-tag">电视采访</span> 接受 <strong>News4JAX</strong> 采访，介绍佛罗里达大学利用建筑机器人加快住宅建造、并有望降低成本的研究。<a href="https://www.news4jax.com/news/local/2026/08/27/uf-researchers-test-robots-to-build-homes-faster-potentially-lower-costs/" target="_blank" rel="noopener noreferrer">阅读报道 →</a> <a href="#media">观看采访 →</a>',
         'news-1': '<span class="news-tag">论文发表</span> <em>Advancing Robotic Automation in Wood-Framed Construction Using Vision-Driven Adaptive Control</em> 已在 <strong>Automation in Construction</strong> 正式发表。<a href="https://doi.org/10.1016/j.autcon.2026.106858" target="_blank" rel="noopener noreferrer">DOI →</a> <a href="https://github.com/yigediao/wfcdataset" target="_blank" rel="noopener noreferrer">数据集 →</a>',
         'news-2': '<span class="news-tag">数据集发布</span> 发布了 <strong>WFC-Pose</strong>——面向全尺寸木龙骨的高精度 6-DoF 位姿估计数据集。<a href="https://github.com/yigediao/wfcdataset" target="_blank" rel="noopener noreferrer">GitHub →</a>',
+        'media-kicker': '媒体报道',
+        'media-title': 'News4JAX 聚焦建筑机器人研究',
+        'media-copy': 'News4JAX 走进佛罗里达大学，报道我们如何利用机器人加快住宅建造，并为降低住房成本提供新的可能。',
+        'media-article-link': '阅读 News4JAX 报道 →',
+        'media-youtube-link': '在 YouTube 上观看 →',
         'about-text': '八年大型建筑工程管理经历让我确信，建筑行业的劳动力短缺与生产效率停滞源于同一个根本原因：尽管数字化设计与规划已高速发展，物理生产环节仍高度依赖人工经验。我的研究致力于弥合这一“最后一公里”差距，推进面向建筑生产的具身智能——让机器人能够感知物理环境、理解设计意图，并在构件变异、不确定性与误差累积的条件下自主完成装配。<br><br>以工业化木框架建筑为试验平台，我构建了涵盖 ABB/ROS 控制、机器人视觉、运动规划、Isaac Sim/Isaac Lab 及 Sim-to-Real 部署的端到端机器人技术栈。研究从无 CAD 构件感知和高精度视觉伺服，逐步拓展到长时程装配规划及学习型机器人策略的安全部署。',
         'exp-1-title': '研究助理 · 智能工业化设计与建造实验室 <span class="item-year">2022 年 8 月至今</span>',
         'exp-1-meta': '佛罗里达大学 · 构建端到端机器人技术栈，为四个研究项目和两个资助项目提供支持，涵盖 ABB/ROS 控制、机器人视觉、运动规划、数字孪生及 Sim-to-Real 部署。',
