@@ -137,8 +137,8 @@
       position: sticky;
       top: 10px;
       z-index: 20;
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
       gap: 12px;
       padding: 10px 14px;
@@ -147,13 +147,16 @@
       background: rgba(243, 245, 248, 0.82);
       backdrop-filter: saturate(180%) blur(18px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
-      overflow: hidden;
+      overflow: visible;
     }
 
     .scroll-progress {
       position: absolute;
       left: 0; right: 0; bottom: 0;
       height: 2px;
+      border-radius: 0 0 14px 14px;
+      overflow: hidden;
+      pointer-events: none;
       background: rgba(0, 0, 0, 0.04);
     }
 
@@ -176,25 +179,67 @@
 
     .nav {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      align-items: center;
+      gap: 2px;
       justify-content: flex-end;
+      min-width: 0;
     }
 
-    .nav a {
+    .nav a,
+    .nav summary {
       font-size: 13px;
+      line-height: 1.4;
       color: #3a3a3c;
-      padding: 6px 10px;
+      padding: 10px 12px;
       border-radius: 999px;
       border: 1px solid transparent;
       transition: background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+      cursor: pointer;
     }
 
-    .nav a:hover {
+    .nav a:hover,
+    .nav summary:hover,
+    .nav-group[open] > summary {
       background: #f2f2f5;
       border-color: #e5e5ea;
       text-decoration: none;
     }
+
+    .nav-group { position: relative; }
+    .nav summary { list-style: none; display: flex; align-items: center; gap: 7px; }
+    .nav summary::-webkit-details-marker { display: none; }
+    .nav summary::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-right: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    .nav-group[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 210px;
+      padding: 6px;
+      display: grid;
+      gap: 2px;
+      background: #f7f8fa;
+      border: 1px solid #d8dbe2;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    .nav-dropdown a { border-radius: 8px; padding: 11px 12px; }
+    .nav-controls { display: flex; align-items: center; gap: 8px; }
+    .nav-toggle { display: none; }
+    .nav a:focus-visible, .nav summary:focus-visible,
+    .nav-toggle:focus-visible, .lang-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    main > section { scroll-margin-top: 92px; }
 
     .lang-btn {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -204,9 +249,10 @@
       background: transparent;
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 5px 12px;
+      min-height: 40px;
+      padding: 8px 12px;
       cursor: pointer;
-      margin-left: 4px;
+      margin-left: 0;
       transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
       white-space: nowrap;
       flex-shrink: 0;
@@ -577,17 +623,53 @@
     @media (max-width: 860px) {
       .topbar {
         position: static;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0;
         padding: 12px;
       }
 
-      .brand { text-align: center; }
-
-      .nav { justify-content: center; gap: 6px; }
-
-      .nav a { font-size: 12px; padding: 6px 8px; }
+      .nav-controls { grid-column: 2; grid-row: 1; }
+      .nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+        padding-top: 10px;
+      }
+      .js .nav { display: none; }
+      .js .nav.is-open { display: flex; }
+      .js .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .nav a, .nav summary { font-size: 14px; padding: 12px; }
+      .nav summary { justify-content: space-between; }
+      .nav-dropdown {
+        position: static;
+        min-width: 0;
+        margin: 2px 0 6px 12px;
+        padding: 0 0 0 10px;
+        border: 0;
+        border-left: 1px solid var(--line);
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+      .lang-btn { min-height: 44px; }
+      main > section { scroll-margin-top: 18px; }
 
       .grid { grid-template-columns: 1fr; }
 
@@ -619,8 +701,6 @@
       .page { padding: 12px 10px 48px; }
 
       .topbar { border-radius: 10px; padding: 10px; }
-
-      .nav a { font-size: 11px; padding: 5px 7px; }
 
       .panel { border-radius: 14px; padding: 14px; }
 
@@ -668,21 +748,45 @@
   <div class="page">
     <div class="topbar reveal">
       <div class="brand">Chao (Frank) Xie</div>
-      <nav class="nav">
-        <a href="#news" data-i18n="nav-news">News</a>
-        <a href="#media" data-i18n="nav-media">Media</a>
-        <a href="#about" data-i18n="nav-about">About</a>
-        <a href="#experience" data-i18n="nav-experience">Experience</a>
-        <a href="#grants" data-i18n="nav-grants">Grants</a>
-        <a href="#education" data-i18n="nav-education">Education</a>
-        <a href="#awards" data-i18n="nav-awards">Awards</a>
-        <a href="#interests" data-i18n="nav-interests">Research</a>
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <details class="nav-group">
+          <summary><span data-i18n="nav-about">About</span></summary>
+          <div class="nav-dropdown">
+            <a href="#about" data-i18n="nav-overview">Overview</a>
+            <a href="#education" data-i18n="nav-education">Education</a>
+            <a href="#awards" data-i18n="nav-awards">Awards</a>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary><span data-i18n="nav-interests">Research</span></summary>
+          <div class="nav-dropdown">
+            <a href="#interests" data-i18n="nav-research-interests">Research Interests</a>
+            <a href="#projects" data-i18n="nav-projects">Projects</a>
+            <a href="#grants" data-i18n="nav-grants">Grants</a>
+          </div>
+        </details>
         <a href="#publications" data-i18n="nav-publications">Publications</a>
-        <a href="#projects" data-i18n="nav-projects">Projects</a>
-        <a href="#service" data-i18n="nav-service">Service &amp; Skills</a>
+        <details class="nav-group">
+          <summary><span data-i18n="nav-experience">Experience</span></summary>
+          <div class="nav-dropdown">
+            <a href="#experience" data-i18n="nav-career">Research &amp; Industry</a>
+            <a href="#talks" data-i18n="nav-teaching">Teaching</a>
+            <a href="#service" data-i18n="nav-service">Service &amp; Skills</a>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary><span data-i18n="nav-updates">Updates</span></summary>
+          <div class="nav-dropdown">
+            <a href="#news" data-i18n="nav-news">News</a>
+            <a href="#media" data-i18n="nav-media">Media</a>
+          </div>
+        </details>
         <a href="#contact" data-i18n="nav-contact">Contact</a>
-        <button class="lang-btn" id="lang-toggle" onclick="toggleLang()">中文</button>
       </nav>
+      <div class="nav-controls">
+        <button class="lang-btn" id="lang-toggle" onclick="toggleLang()" type="button">中文</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span data-i18n="nav-menu">Menu</span></button>
+      </div>
       <div class="scroll-progress"><span id="scrollBar"></span></div>
     </div>
 
@@ -1050,6 +1154,12 @@
     // ── i18n ──
     const translations = {
       en: {
+        'nav-overview': 'Overview',
+        'nav-research-interests': 'Research Interests',
+        'nav-career': 'Research &amp; Industry',
+        'nav-teaching': 'Teaching',
+        'nav-updates': 'Updates',
+        'nav-menu': 'Menu',
         'skills-certification': '<strong>Certification:</strong> OSHA 30-Hour Construction Safety and Health.',
         'skills-language': '<strong>Languages:</strong> English and Mandarin Chinese.',
         'skills-construction': '<strong>Construction &amp; design:</strong> AutoCAD, Revit, Fusion, APS, Primavera P6, MS Project, ArcGIS, SolidWorks.',
@@ -1169,6 +1279,12 @@
         'contact-location-label': 'Location',
       },
       zh: {
+        'nav-overview': '个人简介',
+        'nav-research-interests': '研究方向',
+        'nav-career': '研究与行业经历',
+        'nav-teaching': '教学经历',
+        'nav-updates': '动态',
+        'nav-menu': '菜单',
         'skills-certification': '<strong>专业认证：</strong>OSHA 30 小时建筑安全与健康培训。',
         'skills-language': '<strong>语言：</strong>英语、普通话。',
         'skills-construction': '<strong>建造与设计：</strong>AutoCAD、Revit、Fusion、APS、Primavera P6、MS Project、ArcGIS、SolidWorks。',
@@ -1308,6 +1424,41 @@
       setLang(currentLang === 'zh' ? 'en' : 'zh');
     }
 
+    // Native disclosure menus support keyboard and touch interaction.
+    document.documentElement.classList.add('js');
+    const nav = document.getElementById('main-nav');
+    const navToggle = document.getElementById('nav-toggle');
+    const navGroups = Array.from(nav.querySelectorAll('.nav-group'));
+    function closeNavigation() {
+      navGroups.forEach(function(group) { group.open = false; });
+      nav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+    navToggle.addEventListener('click', function() {
+      const shouldOpen = !nav.classList.contains('is-open');
+      closeNavigation();
+      nav.classList.toggle('is-open', shouldOpen);
+      navToggle.setAttribute('aria-expanded', String(shouldOpen));
+    });
+    navGroups.forEach(function(group) {
+      group.querySelector('summary').addEventListener('click', function() {
+        navGroups.forEach(function(other) { if (other !== group) other.open = false; });
+      });
+    });
+    nav.addEventListener('click', function(event) {
+      if (event.target.closest('a')) closeNavigation();
+    });
+    document.addEventListener('click', function(event) {
+      if (!event.target.closest('.topbar')) closeNavigation();
+    });
+    document.addEventListener('keydown', function(event) {
+      if (event.key !== 'Escape') return;
+      const openGroup = navGroups.find(function(group) { return group.open; });
+      if (nav.classList.contains('is-open')) navToggle.focus();
+      else if (openGroup) openGroup.querySelector('summary').focus();
+      closeNavigation();
+    });
+    window.matchMedia('(max-width: 860px)').addEventListener('change', closeNavigation);
     setLang(currentLang);
   </script>
 </body>
